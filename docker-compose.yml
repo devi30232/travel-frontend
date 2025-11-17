@@ -1,0 +1,15 @@
+services:
+  tms-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+      args:
+        - REACT_APP_API_URL=${VITE_API_URL:-http://localhost:8080}
+        - DIST_DIR=${DIST_DIR:-dist}
+    image: tms-frontend:latest
+    container_name: tms-frontend
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-8080}:80"   # default maps host 8080 -> container 80
+    env_file:
+      - .env
